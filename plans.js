@@ -1,3 +1,5 @@
+import { TextMorph } from "./vendor/torph.mjs";
+
 (function () {
     var field = document.querySelector(".plans-field");
     var canvas = field && field.querySelector(".plans-canvas");
@@ -210,4 +212,92 @@
         fit();
         if (!running) draw(reduced ? 860 : performance.now());
     });
+})();
+
+(function () {
+    var range = document.querySelector("[data-spend-range]");
+    if (!range) return;
+
+    var bands = [3.5, 3, 2.5, 2, 1.75];
+
+    function productionFee(spend) {
+        var left = Math.max(0, spend);
+        var fee = 0;
+        for (var i = 0; i < bands.length; i += 1) {
+            var slice = Math.min(1000, left);
+            fee += slice * bands[i];
+            left -= slice;
+            if (left <= 0) break;
+        }
+        if (left > 0) fee += left * 1.45;
+        return Math.max(1000, Math.round(fee));
+    }
+
+    function money(value) {
+        return "$" + Math.round(value).toLocaleString("en-US");
+    }
+
+    function multiplier(spend, fee) {
+        var value = spend > 0 ? fee / spend : 0;
+        var rounded = Math.round(value * 100) / 100;
+        return rounded.toLocaleString("en-US", {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 2
+        }) + "×";
+    }
+
+    var spendMorphs = Array.prototype.map.call(document.querySelectorAll("[data-spend]"), function (node) {
+        return new TextMorph({ element: node, duration: 320, locale: "en", willChange: true });
+    });
+    var feeMorphs = Array.prototype.map.call(document.querySelectorAll("[data-fee]"), function (node) {
+        return new TextMorph({ element: node, duration: 380, locale: "en", willChange: true });
+    });
+    var multMorphs = Array.prototype.map.call(document.querySelectorAll("[data-mult]"), function (node) {
+        return new TextMorph({ element: node, duration: 320, locale: "en", willChange: true });
+    });
+
+    function paint() {
+        var spend = Math.max(500, Number(range.value) || 500);
+        var fee = productionFee(spend);
+        var spendText = money(spend);
+        var feeText = money(fee);
+        var multText = multiplier(spend, fee);
+        spendMorphs.forEach(function (morph) {
+            morph.update(spendText);
+        });
+        feeMorphs.forEach(function (morph) {
+            morph.update(feeText);
+        });
+        multMorphs.forEach(function (morph) {
+            morph.update(multText);
+        });
+        range.setAttribute("aria-valuetext", spendText + " AI spend, " + multText + " creative fee rate, monthly invoice " + feeText);
+        var min = Number(range.min) || 500;
+        var max = Number(range.max) || 10000;
+        var ratio = (spend - min) / (max - min);
+        var slide = range.parentElement;
+        var bubble = slide.querySelector(".plans-slide-bubble");
+        var width = slide.clientWidth;
+        var thumb = 18;
+        var x = thumb / 2 + ratio * Math.max(0, width - thumb);
+        slide.style.setProperty("--spend-fill", String(width ? x / width : 0));
+        slide.style.setProperty("--thumb-x", x + "px");
+        slide.classList.toggle("is-min", spend <= min);
+        slide.classList.toggle("is-max", spend >= max);
+        if (bubble && width) {
+            var half = bubble.offsetWidth / 2;
+            var shift = Math.max(half, Math.min(width - half, x)) - x;
+            if (spend <= min) {
+                shift = half;
+            } else if (spend >= max) {
+                shift = -half;
+            }
+            bubble.style.transform = "translateX(calc(-50% + " + shift + "px))";
+            bubble.style.setProperty("--caret-shift", (-shift) + "px");
+        }
+    }
+
+    range.addEventListener("input", paint);
+    window.addEventListener("resize", paint);
+    paint();
 })();

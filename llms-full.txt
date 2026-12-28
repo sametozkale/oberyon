@@ -58,9 +58,11 @@ A seat in the sprint, every week. The same person, on the branch the team alread
 - Named on Monday, merged by Friday.
 - The repository does not meet a new hand.
 
-Lumen is 3,999 EUR a month. One product surface, from design to the front-end in the repo.
+The monthly invoice is Monthly AI spend multiplied by Creative Fee Rate. The monthly minimum is 1,000 USD.
 
-Vertex is 7,999 EUR a month. Every surface, in one system. Prototype, UI, and the code that ships.
+Monthly AI spend is the measured AI cost for the month. The homepage slider starts at 500 USD.
+
+Creative Fee Rate is the multiplier on that spend. The homepage pricing card shows the live rate. As spend rises, the rate falls. At 1,500 USD of AI spend the invoice is 5,000 USD. At 10,000 USD it is 20,000 USD.
 
 ## Answers
 
@@ -70,13 +72,25 @@ These are the questions on https://oberyon.com/#answers
 
 Both. The interface and the front-end land in the same repository, ready to merge. Oberyon does not hand over a file and leave.
 
-### How is Lumen different from Vertex?
+### What is Monthly AI spend?
 
-Lumen is 3,999 EUR a month, for one product surface, from design to the front-end in the repo. Vertex is 7,999 EUR a month, for every surface, held in one system. Both are month to month, inside the weekly sprint.
+The measured AI cost for the month. The pricing slider starts at 500 USD.
+
+### What is Creative Fee Rate?
+
+The multiplier on that month's AI spend. The pricing card shows the live rate. As spend rises, the rate falls.
+
+### How is the monthly invoice calculated?
+
+Monthly AI spend multiplied by Creative Fee Rate. At 1,500 USD of AI spend, the invoice is 5,000 USD. At 10,000 USD, it is 20,000 USD. The monthly minimum is 1,000 USD.
+
+### What is a retainer?
+
+A seat in the weekly sprint, month to month. The same person, on the branch your team already ships. Named on Monday, merged by Friday.
 
 ### What if we don’t want a monthly retainer?
 
-A sprint is ten working days on one surface. The fee is fixed before day one. A project is four, eight, or twelve weeks. The end date is set before kickoff.
+A sprint is ten working days on one surface. The fee is fixed before day one. A project is four, eight, or twelve weeks. The end date is set before kickoff. Sprint and project fees are not published on the site.
 
 ### Can we cancel?
 

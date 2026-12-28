@@ -55,8 +55,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css" crossorigin="anonymous">
-    <link rel="stylesheet" href="hero.css?v=202">
-    <link rel="stylesheet" href="cursor.css?v=3">
+    <link rel="stylesheet" href="hero.css?v=245">
+    <link rel="stylesheet" href="cursor.css?v=4">
     <link rel="preload" as="image" href="loading/01.png?v=2">
     <link rel="preload" as="image" href="loading/02.png?v=2">
     <link rel="preload" as="image" href="loading/03.png?v=2">
@@ -146,33 +146,24 @@
                     },
                     {
                         "@type": "Offer",
-                        "name": "Lumen",
-                        "url": "https://oberyon.com/retainer/",
-                        "price": "3999",
-                        "priceCurrency": "EUR",
-                        "priceSpecification": {
-                            "@type": "UnitPriceSpecification",
-                            "price": "3999",
-                            "priceCurrency": "EUR",
-                            "unitText": "MONTH",
-                            "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "MON" }
-                        },
-                        "description": "One product surface, from design to the front-end in the repo. Month to month."
+                        "name": "Creative Fee Rate",
+                        "url": "https://oberyon.com/#pricing",
+                        "description": "The multiplier on measured monthly AI spend. The homepage pricing card shows the live rate."
                     },
                     {
                         "@type": "Offer",
-                        "name": "Vertex",
-                        "url": "https://oberyon.com/retainer/",
-                        "price": "7999",
-                        "priceCurrency": "EUR",
+                        "name": "Monthly invoice",
+                        "url": "https://oberyon.com/#pricing",
+                        "price": "1000",
+                        "priceCurrency": "USD",
                         "priceSpecification": {
                             "@type": "UnitPriceSpecification",
-                            "price": "7999",
-                            "priceCurrency": "EUR",
+                            "price": "1000",
+                            "priceCurrency": "USD",
                             "unitText": "MONTH",
                             "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "MON" }
                         },
-                        "description": "Every surface, held in one system. Prototype, UI, and the code that ships. Month to month."
+                        "description": "Monthly AI spend multiplied by Creative Fee Rate. Minimum 1,000 USD a month."
                     }
                 ]
             },
@@ -192,10 +183,34 @@
                     },
                     {
                         "@type": "Question",
-                        "name": "How is Lumen different from Vertex?",
+                        "name": "What is Monthly AI spend?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Lumen is 3,999 EUR a month, for one product surface, from design to the front-end in the repo. Vertex is 7,999 EUR a month, for every surface, held in one system. Both are month to month, inside the weekly sprint."
+                            "text": "The measured AI cost for the month. The pricing slider starts at 500 USD."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What is Creative Fee Rate?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "The multiplier on that month's AI spend. The pricing card shows the live rate. As spend rises, the rate falls."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How is the monthly invoice calculated?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Monthly AI spend multiplied by Creative Fee Rate. At 1,500 USD of AI spend, the invoice is 5,000 USD. At 10,000 USD, it is 20,000 USD. The monthly minimum is 1,000 USD."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What is a retainer?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "A seat in the weekly sprint, month to month. The same person, on the branch your team already ships. Named on Monday, merged by Friday."
                         }
                     },
                     {
@@ -203,7 +218,7 @@
                         "name": "What if we don’t want a monthly retainer?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "A sprint is ten working days on one surface. The fee is fixed before day one. A project is four, eight, or twelve weeks. The end date is set before kickoff."
+                            "text": "A sprint is ten working days on one surface. The fee is fixed before day one. A project is four, eight, or twelve weeks. The end date is set before kickoff. Sprint and project fees are not published on the site."
                         }
                     },
                     {
@@ -357,6 +372,7 @@
         <div class="shot-card">
             <button class="shot-frame" type="button" aria-label="Open work">
                 <img class="shot-rest" alt="" width="1200" height="800">
+                <span class="shot-more">Click for more</span>
             </button>
         </div>
     </aside>
@@ -409,32 +425,30 @@
             <article class="plans-card plans-free">
                 <p class="price-free-mark"><span>Free</span> 15 min call</p>
                 <p class="price-free-line">Who wouldn’t want to meet the next unicorns early.</p>
-                <a class="price-book" href="https://cal.com/sametozkale/oberyon-intro-call" data-cal-link="sametozkale/oberyon-intro-call" data-cal-namespace="oberyon-intro-call" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Book</a>
+                <a class="price-book" href="https://cal.com/sametozkale/oberyon-intro-call" data-cal-link="sametozkale/oberyon-intro-call" data-cal-namespace="oberyon-intro-call" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Book a call</a>
             </article>
-            <article class="plans-card plans-lumen">
-                <header>
-                    <h2>Lumen</h2>
-                </header>
-                <p class="plans-price"><b>3,999</b> <small>EUR / month</small></p>
-                <ul>
-                    <li>One product surface, from design to ship</li>
-                    <li>A weekly cadence with your team</li>
-                    <li>Components and front-end in the repo</li>
-                </ul>
-                <a class="plans-more" href="https://cal.com/sametozkale/oberyon-intro-call" data-cal-link="sametozkale/oberyon-intro-call" data-cal-namespace="oberyon-intro-call" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Start Lumen <i class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></i></a>
-            </article>
-            <article class="plans-card plans-vertex">
-                <header>
-                    <h2>Vertex</h2>
-                </header>
-                <p class="plans-price"><b>7,999</b> <small>EUR / month</small></p>
-                <ul>
-                    <li>Every surface, held in one system</li>
-                    <li>Design engineering inside the sprint</li>
-                    <li>Prototype, UI, and the code that ships</li>
-                </ul>
-                <a class="plans-more" href="https://cal.com/sametozkale/oberyon-intro-call" data-cal-link="sametozkale/oberyon-intro-call" data-cal-namespace="oberyon-intro-call" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Start Vertex <i class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></i></a>
-            </article>
+            <div class="plans-model">
+                <article class="plans-card plans-meter">
+                    <div class="plans-meter-head">
+                        <p class="plans-kicker">Monthly AI spend</p>
+                        <p class="plans-coeff"><span>Creative Fee Rate</span> <b data-mult>3.33×</b></p>
+                    </div>
+                    <label class="plans-slide">
+                        <span class="visually-hidden">Monthly AI spend</span>
+                        <span class="plans-slide-track" aria-hidden="true">
+                            <span class="plans-slide-fill"></span>
+                        </span>
+                        <input type="range" min="500" max="10000" step="50" value="1500" data-spend-range>
+                        <span class="plans-slide-anchor" aria-hidden="true">
+                            <span class="plans-slide-thumb"></span>
+                            <span class="plans-slide-bubble"><b data-spend>$1,500</b></span>
+                        </span>
+                    </label>
+                    <div class="plans-final">
+                        <p class="plans-price"><span class="visually-hidden">Monthly invoice</span><span class="plans-price-amount"><b data-fee>$5,000</b> <small>/ month</small></span></p>
+                    </div>
+                </article>
+            </div>
         </div>
     </section>
 
@@ -458,12 +472,24 @@
                 <div class="faq-a"><div class="faq-a-inner"><p>Both.</p><p>The interface and the front-end land in the same repository, ready to merge.</p><p>We don’t hand over a file and leave.</p></div></div>
             </details>
             <details>
-                <summary>How is Lumen different from Vertex?<span class="faq-mark" aria-hidden="true"></span></summary>
-                <div class="faq-a"><div class="faq-a-inner"><p>Lumen is 3,999 EUR a month, for one product surface, from design to the front-end in the repo.</p><p>Vertex is 7,999 EUR a month, for every surface, held in one system.</p><p>Both are month to month, inside the weekly sprint.</p></div></div>
+                <summary>What is Monthly AI spend?<span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a"><div class="faq-a-inner"><p>The measured AI cost for the month.</p><p>The pricing slider starts at $500.</p></div></div>
+            </details>
+            <details>
+                <summary>What is Creative Fee Rate?<span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a"><div class="faq-a-inner"><p>The multiplier on that month’s AI spend.</p><p>The pricing card shows the live rate. As spend rises, the rate falls.</p></div></div>
+            </details>
+            <details>
+                <summary>How is the monthly invoice calculated?<span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a"><div class="faq-a-inner"><p>Monthly AI spend multiplied by Creative Fee Rate.</p><p>At $1,500 of AI spend, the invoice is $5,000. At $10,000, it is $20,000.</p><p>The monthly minimum is $1,000.</p></div></div>
+            </details>
+            <details>
+                <summary>What is a retainer?<span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a"><div class="faq-a-inner"><p>A seat in the weekly sprint, month to month.</p><p>The same person, on the branch your team already ships. Named on Monday, merged by Friday.</p></div></div>
             </details>
             <details>
                 <summary>What if we don’t want a monthly retainer?<span class="faq-mark" aria-hidden="true"></span></summary>
-                <div class="faq-a"><div class="faq-a-inner"><p>A <a href="/sprint/">sprint</a> is ten working days on one surface. The fee is fixed before day one.</p><p>A <a href="/project/">project</a> is four, eight, or twelve weeks. The end date is set before kickoff.</p></div></div>
+                <div class="faq-a"><div class="faq-a-inner"><p>A <a href="/sprint/">sprint</a> is ten working days on one surface. The fee is fixed before day one.</p><p>A <a href="/project/">project</a> is four, eight, or twelve weeks. The end date is set before kickoff.</p><p>Sprint and project fees are not published on the site.</p></div></div>
             </details>
             <details>
                 <summary>Can we cancel?<span class="faq-mark" aria-hidden="true"></span></summary>
@@ -677,13 +703,14 @@
             if (link && window.Cal && window.Cal.ns && window.Cal.ns["oberyon-intro-call"]) event.preventDefault();
         }, true);
     </script>
+    <script src="footer-lines.js?v=2"></script>
     <script src="mark.js?v=14"></script>
     <script src="intro.js"></script>
     <script src="hero.js?v=23"></script>
     <script src="moat.js?v=4"></script>
-    <script src="work.js?v=72"></script>
+    <script src="work.js?v=79"></script>
     <script src="desk.js?v=16"></script>
-    <script src="plans.js?v=7"></script>
+    <script type="module" src="plans.js?v=23"></script>
     <script type="module" src="orbs.js?v=2"></script>
     <script type="module" src="cta-sketch.mjs?v=22"></script>
 </body>

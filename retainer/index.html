@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Retainer — Oberyon</title>
-    <meta name="description" content="Month to month, the same person, on the branch the team already ships. Lumen is 3,999 EUR a month. Vertex is 7,999 EUR a month. Either side can stop at the end of a month.">
+    <meta name="description" content="Month to month, the same person, on the branch the team already ships. The monthly invoice is AI spend multiplied by Creative Fee Rate, with a 1,000 USD monthly minimum.">
     <link rel="canonical" href="https://oberyon.com/retainer/">
     <link rel="alternate" hreflang="en" href="https://oberyon.com/retainer/">
     <link rel="alternate" hreflang="x-default" href="https://oberyon.com/retainer/">
@@ -14,7 +14,7 @@
     <meta name="theme-color" content="#123C30">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Retainer — Oberyon">
-    <meta property="og:description" content="Month to month, the same person, on the branch the team already ships. Lumen is 3,999 EUR a month. Vertex is 7,999 EUR a month. Either side can stop at the end of a month.">
+    <meta property="og:description" content="Month to month, the same person, on the branch the team already ships. The monthly invoice is AI spend multiplied by Creative Fee Rate, with a 1,000 USD monthly minimum.">
     <meta property="og:url" content="https://oberyon.com/retainer/">
     <meta property="og:image" content="https://www.oberyon.com/og.jpg?v=20261019">
     <meta property="og:image:type" content="image/jpeg">
@@ -25,7 +25,7 @@
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Retainer — Oberyon">
-    <meta name="twitter:description" content="Month to month, the same person, on the branch the team already ships. Lumen is 3,999 EUR a month. Vertex is 7,999 EUR a month. Either side can stop at the end of a month.">
+    <meta name="twitter:description" content="Month to month, the same person, on the branch the team already ships. The monthly invoice is AI spend multiplied by Creative Fee Rate, with a 1,000 USD monthly minimum.">
     <meta name="twitter:image" content="https://www.oberyon.com/og.jpg?v=20261019">
     <meta name="twitter:image:alt" content="Oberyon retainer">
     <meta name="twitter:site" content="@oberyonstudio">
@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://app.cal.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../offer.css?v=10">
+    <link rel="stylesheet" href="../offer.css?v=12">
     <link rel="stylesheet" href="../cursor.css?v=3">
     <script type="application/ld+json">
     {
@@ -49,39 +49,30 @@
                 "name": "Retainer",
                 "serviceType": "Design engineering retainer",
                 "url": "https://oberyon.com/retainer/",
-                "description": "A seat in the sprint, every week. Lumen is one surface. Vertex is every surface. Month to month.",
+                "description": "A seat in the sprint, every week. The monthly invoice is AI spend multiplied by Creative Fee Rate, with a 1,000 USD monthly minimum. Month to month.",
                 "provider": { "@id": "https://oberyon.com/#organization" },
                 "audience": { "@type": "BusinessAudience", "audienceType": "Startups" },
                 "offers": [
                     {
                         "@type": "Offer",
-                        "name": "Lumen",
-                        "url": "https://oberyon.com/retainer/",
-                        "price": "3999",
-                        "priceCurrency": "EUR",
-                        "priceSpecification": {
-                            "@type": "UnitPriceSpecification",
-                            "price": "3999",
-                            "priceCurrency": "EUR",
-                            "unitText": "MONTH",
-                            "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "MON" }
-                        },
-                        "description": "3,999 EUR a month. One product surface, from design to the front-end in the repo."
+                        "name": "Creative Fee Rate",
+                        "url": "https://oberyon.com/#pricing",
+                        "description": "The multiplier on measured monthly AI spend. The homepage pricing card shows the live rate."
                     },
                     {
                         "@type": "Offer",
-                        "name": "Vertex",
-                        "url": "https://oberyon.com/retainer/",
-                        "price": "7999",
-                        "priceCurrency": "EUR",
+                        "name": "Monthly invoice",
+                        "url": "https://oberyon.com/#pricing",
+                        "price": "1000",
+                        "priceCurrency": "USD",
                         "priceSpecification": {
                             "@type": "UnitPriceSpecification",
-                            "price": "7999",
-                            "priceCurrency": "EUR",
+                            "price": "1000",
+                            "priceCurrency": "USD",
                             "unitText": "MONTH",
                             "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "MON" }
                         },
-                        "description": "7,999 EUR a month. Every surface, in one system. Prototype, UI, and the code that ships."
+                        "description": "Monthly AI spend multiplied by Creative Fee Rate. Minimum 1,000 USD a month."
                     }
                 ]
             },
@@ -90,7 +81,7 @@
                 "@id": "https://oberyon.com/retainer/#webpage",
                 "url": "https://oberyon.com/retainer/",
                 "name": "Retainer — Oberyon",
-                "description": "Month to month, the same person, on the branch the team already ships. Lumen is 3,999 EUR a month. Vertex is 7,999 EUR a month.",
+                "description": "Month to month, the same person, on the branch the team already ships. The monthly invoice is AI spend multiplied by Creative Fee Rate, with a 1,000 USD monthly minimum.",
                 "inLanguage": "en",
                 "dateModified": "2026-10-19",
                 "isPartOf": { "@id": "https://oberyon.com/#website" },
@@ -123,13 +114,18 @@
                     },
                     {
                         "@type": "Question",
-                        "name": "What is Lumen?",
-                        "acceptedAnswer": { "@type": "Answer", "text": "3,999 EUR a month. One product surface, from design to the front-end in the repo." }
+                        "name": "What is Monthly AI spend?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "The measured AI cost for the month. The pricing slider starts at 500 USD." }
                     },
                     {
                         "@type": "Question",
-                        "name": "What is Vertex?",
-                        "acceptedAnswer": { "@type": "Answer", "text": "7,999 EUR a month. Every surface, in one system. Prototype, UI, and the code that ships." }
+                        "name": "What is Creative Fee Rate?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "The multiplier on that month's AI spend. The pricing card shows the live rate. As spend rises, the rate falls." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How is the monthly invoice calculated?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Monthly AI spend multiplied by Creative Fee Rate. At 1,500 USD of AI spend, the invoice is 5,000 USD. At 10,000 USD, it is 20,000 USD. The monthly minimum is 1,000 USD." }
                     }
                 ]
             }
@@ -169,17 +165,17 @@
         </div>
         <figure class="anatomy" data-anatomy="watch" aria-label="Watch movement. The same mechanism, every week."></figure>
         <section class="block">
-            <h2>One surface, or every surface.</h2>
+            <h2>AI spend, times Creative Fee Rate.</h2>
             <div class="plans">
                 <a href="/#pricing">
-                    <strong>Lumen</strong>
-                    <em>3,999 EUR / month</em>
-                    <span>One product surface, from design to the front-end in the repo.</span>
+                    <strong>Creative Fee Rate</strong>
+                    <em>The live multiplier</em>
+                    <span>The rate on that month’s AI spend. As spend rises, the rate falls.</span>
                 </a>
                 <a href="/#pricing">
-                    <strong>Vertex</strong>
-                    <em>7,999 EUR / month</em>
-                    <span>Every surface, in one system. Prototype, UI, and the code that ships.</span>
+                    <strong>Monthly invoice</strong>
+                    <em>$1,000 minimum / month</em>
+                    <span>Monthly AI spend multiplied by Creative Fee Rate.</span>
                 </a>
             </div>
         </section>
@@ -202,12 +198,16 @@
                     <dd>Named on Monday, merged by Friday. The same person, on the branch your team already ships.</dd>
                 </div>
                 <div>
-                    <dt>What is Lumen?</dt>
-                    <dd>3,999 EUR a month. One product surface, from design to the front-end in the repo.</dd>
+                    <dt>What is Monthly AI spend?</dt>
+                    <dd>The measured AI cost for the month. The pricing slider starts at $500.</dd>
                 </div>
                 <div>
-                    <dt>What is Vertex?</dt>
-                    <dd>7,999 EUR a month. Every surface, in one system. Prototype, UI, and the code that ships.</dd>
+                    <dt>What is Creative Fee Rate?</dt>
+                    <dd>The multiplier on that month’s AI spend. The pricing card shows the live rate. As spend rises, the rate falls.</dd>
+                </div>
+                <div>
+                    <dt>How is the monthly invoice calculated?</dt>
+                    <dd>Monthly AI spend multiplied by Creative Fee Rate. At $1,500 of AI spend, the invoice is $5,000. At $10,000, it is $20,000. The monthly minimum is $1,000.</dd>
                 </div>
             </dl>
         </section>
@@ -289,6 +289,7 @@
         </div>
         <div class="footer-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </footer>
+    <script src="../footer-lines.js?v=2"></script>
     <script src="../offer.js"></script>
     <script type="module" src="../anatomy/mount.js?v=2"></script>
     <script type="module" src="../orbs.js?v=2"></script>

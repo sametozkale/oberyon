@@ -480,7 +480,7 @@ h1 {
 
 .qa dd {
     margin-top: 8px;
-    max-width: 62ch;
+    max-width: none;
     color: var(--muted);
     font-size: 16px;
     line-height: 1.5;
@@ -828,12 +828,18 @@ h1 {
     height: 2px;
     border-radius: 999px;
     background: linear-gradient(90deg, transparent, rgba(214, 230, 222, 0.95), #fff, rgba(214, 230, 222, 0.95), transparent);
+    transform-origin: center center;
 }
 
-.footer-lines span:nth-child(1) { width: 100%; opacity: 0.65; }
-.footer-lines span:nth-child(2) { width: 94%; opacity: 0.5; }
-.footer-lines span:nth-child(3) { width: 82%; opacity: 0.28; }
-.footer-lines span:nth-child(4) { width: 66%; opacity: 0.14; }
+.footer-lines span:nth-child(1) { width: 100%; opacity: 0.65; --peak: 0.65; }
+.footer-lines span:nth-child(2) { width: 94%; opacity: 0.5; --peak: 0.5; }
+.footer-lines span:nth-child(3) { width: 82%; opacity: 0.28; --peak: 0.28; }
+.footer-lines span:nth-child(4) { width: 66%; opacity: 0.14; --peak: 0.14; }
+
+.footer-lines.is-armed span {
+    opacity: calc(var(--peak) * var(--show, 0));
+    transform: scaleX(calc(0.58 + 0.42 * var(--show, 0)));
+}
 
 @keyframes rise {
     to { opacity: 1; transform: none; }

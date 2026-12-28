@@ -3,8 +3,12 @@ html * {
     cursor: url("cursor.svg?v=3") 0 0, url("cursor.png?v=3") 0 0, auto !important;
 }
 
-input,
+input:not([type="range"]),
 textarea,
 [contenteditable="true"] {
     cursor: text !important;
+}
+
+input[type="range"] {
+    cursor: url("cursor.svg?v=3") 0 0, url("cursor.png?v=3") 0 0, auto !important;
 }

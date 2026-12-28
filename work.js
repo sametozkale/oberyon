@@ -499,10 +499,7 @@
         card.style.transition = "none";
         card.style.margin = "0";
         card.style.zIndex = "5";
-        card.style.left = frame.left + "px";
-        card.style.top = frame.top + "px";
-        card.style.width = frame.w + "px";
-        card.style.height = frame.h + "px";
+        fitPreview(card);
         card.style.transformOrigin = "center center";
         card.style.transform = "translate(" + dx.toFixed(2) + "px, " + dy.toFixed(2) + "px) scale(" + scale.toFixed(4) + ")";
         card.getBoundingClientRect();
@@ -720,15 +717,19 @@
     });
     window.addEventListener("resize", function () {
         if (front && front.classList.contains("is-flat") && !front.classList.contains("is-returning")) {
-            const frame = hallFrame();
             front.style.transition = "none";
-            front.style.left = frame.left + "px";
-            front.style.top = frame.top + "px";
-            front.style.width = frame.w + "px";
-            front.style.height = frame.h + "px";
+            fitPreview(front);
             front.style.transform = "translate(0px, 0px) scale(1)";
             front.getBoundingClientRect();
             front.style.transition = "";
+        }
+        const facing = sphere.querySelector(".sphere-card.is-facing");
+        if (facing && !sphereReturning) {
+            facing.style.transition = "none";
+            fitPreview(facing);
+            facing.style.transform = "translate(0px, 0px) rotate(0rad) scale(1)";
+            facing.getBoundingClientRect();
+            facing.style.transition = "";
         }
         if (nav.classList.contains("is-out")) return;
         pinNav();
@@ -992,11 +993,11 @@
     }
 
     function insidePreview(x, y) {
-        if (shots.classList.contains("is-hot")) {
-            const box = card.getBoundingClientRect();
+        if (shots.classList.contains("is-hot") && frame) {
+            const box = frame.getBoundingClientRect();
             const rail = shots.getBoundingClientRect();
-            const left = Math.min(rail.right, box.left) - 8;
-            if (x >= left && x <= box.right + 10 && y >= box.top - 10 && y <= box.bottom + 10) return "card";
+            const left = Math.min(rail.left, box.left) - 12;
+            if (x >= left && x <= box.right + 12 && y >= box.top - 12 && y <= box.bottom + 12) return "card";
         }
         const rail = shots.getBoundingClientRect();
         if (x >= rail.left - 16 && x <= rail.right + 10 && y >= rail.top - 24 && y <= rail.bottom + 24) return "rail";
@@ -1006,8 +1007,7 @@
     function track(event) {
         if (event.pointerType === "touch") return;
         const where = insidePreview(event.clientX, event.clientY);
-        if (where === "card") return;
-        if (where === "rail") engage(event.clientY);
+        if (where === "card" || where === "rail") engage(event.clientY);
         else if (shots.classList.contains("is-hot")) release();
     }
 
@@ -1272,6 +1272,13 @@
     let sphereScale = 1;
     let eyeRatio = 3;
     let tilePx = 160;
+    const SPHERE_SHARP = 4;
+    function tileLayout() {
+        return tilePx * SPHERE_SHARP;
+    }
+    function homePose(unit) {
+        return "rotateY(" + unit.lon.toFixed(3) + "deg) rotateX(" + unit.lat.toFixed(3) + "deg) translateZ(" + radius.toFixed(2) + "px) scale(" + (1 / SPHERE_SHARP) + ")";
+    }
     let pickT = 0;
     let pickIndex = -1;
     let held = -1;
@@ -1333,11 +1340,11 @@
         perspective = width <= 380 ? 620 : width <= 640 ? 760 : width <= 900 ? 920 : 1150;
         tilePx = Math.round(radius * 0.26);
         sphere.style.setProperty("--persp", perspective + "px");
-        sphere.style.setProperty("--cw", tilePx + "px");
+        sphere.style.setProperty("--cw", tileLayout() + "px");
         units.forEach(function (unit, i) {
             const card = cards[i];
             if (!card) return;
-            card._home = "rotateY(" + unit.lon.toFixed(3) + "deg) rotateX(" + unit.lat.toFixed(3) + "deg) translateZ(" + radius.toFixed(2) + "px)";
+            card._home = homePose(unit);
             if (!card._parked) card.style.transform = card._home;
         });
     }
@@ -1463,8 +1470,8 @@
         const scale = persp / (persp - 100);
         const w = card * scale;
         const h = w * 816 / 1100;
-        const hostW = sphereStage.clientWidth || stage.clientWidth;
-        const hostH = sphereStage.clientHeight || stage.clientHeight;
+        const hostW = stage.clientWidth;
+        const hostH = stage.clientHeight;
         return {
             w: w,
             h: h,
@@ -1473,13 +1480,35 @@
         };
     }
 
+    function previewFrame(host) {
+        const frame = hallFrame();
+        if (!host || host === stage) return frame;
+        const stageBox = stage.getBoundingClientRect();
+        const hostBox = host.getBoundingClientRect();
+        return {
+            w: frame.w,
+            h: frame.h,
+            left: frame.left - (hostBox.left - stageBox.left),
+            top: frame.top - (hostBox.top - stageBox.top)
+        };
+    }
+
+    function fitPreview(card) {
+        const frame = previewFrame(card.offsetParent || stage);
+        card.style.left = frame.left + "px";
+        card.style.top = frame.top + "px";
+        card.style.width = frame.w + "px";
+        card.style.height = frame.h + "px";
+        return frame;
+    }
+
     function projectCard(card) {
         const hostW = sphereStage.clientWidth;
         const hostH = sphereStage.clientHeight;
         let matrix;
         try { matrix = new DOMMatrix(world.style.transform); } catch (err) { matrix = new DOMMatrix(); }
         const home = new DOMMatrix(card._home || "");
-        const hw = tilePx * 0.5;
+        const hw = tileLayout() * 0.5;
         const hh = hw * 816 / 1100;
         function screen(x, y) {
             const p = matrix.transformPoint(home.transformPoint(new DOMPoint(x, y, 0)));
@@ -1519,7 +1548,7 @@
         const y = clientY - host.top;
         let matrix;
         try { matrix = new DOMMatrix(world.style.transform); } catch (err) { matrix = new DOMMatrix(); }
-        const hw = tilePx * 0.5;
+        const hw = tileLayout() * 0.5;
         const hh = hw * 816 / 1100;
         let best = null;
         let bestDist = Infinity;
@@ -1560,7 +1589,7 @@
     function placeFacing(card) {
         if (card._flew) return;
         const from = projectCard(card);
-        const frame = hallFrame();
+        const frame = previewFrame(sphereStage);
         if (!from) {
             held = -1;
             focused = -1;
@@ -1578,10 +1607,7 @@
         card.style.transition = "none";
         card.style.margin = "0";
         card.style.zIndex = "8";
-        card.style.left = frame.left + "px";
-        card.style.top = frame.top + "px";
-        card.style.width = frame.w + "px";
-        card.style.height = frame.h + "px";
+        fitPreview(card);
         card.style.transformOrigin = "center center";
         card.style.transform = "translate(" + dx.toFixed(2) + "px, " + dy.toFixed(2) + "px) rotate(" + from.angle.toFixed(4) + "rad) scale(" + scale.toFixed(4) + ")";
         card.getBoundingClientRect();
@@ -1615,6 +1641,8 @@
         card.style.transform = card._home || "";
         const work = units[Number(card.dataset.idx)] && units[Number(card.dataset.idx)].work;
         if (work) {
+            card._wantFull = false;
+            card._spanX = 0;
             const src = work.card || work.src;
             card.querySelectorAll("img").forEach(function (img) {
                 img.dataset.swap = String((Number(img.dataset.swap) || 0) + 1);
@@ -1644,7 +1672,7 @@
             focused = -1;
             return;
         }
-        const frame = hallFrame();
+        const frame = previewFrame(sphereStage);
         const dest = projectCard(card);
         if (!dest || reduced) {
             sphereReturning = false;
@@ -1701,19 +1729,26 @@
         } else if (!dragging && autoSpin && !reduced && held < 0 && !sphereReturning) {
             turn(0.001 * 180 / Math.PI, 0);
         }
-        if (!dragging && held < 0 && !sphereReturning && (velX || velY)) {
-            turn(velX, velY);
-            velX *= reduced ? 0 : 0.9;
-            velY *= reduced ? 0 : 0.9;
-            if (Math.abs(velX) < 0.012) velX = 0;
-            if (Math.abs(velY) < 0.012) velY = 0;
+        if (!dragging && !sphereReturning && (velX || velY)) {
+            if (held >= 0) {
+                turn(velX, 0);
+                velX *= reduced ? 0 : 0.92;
+                velY = 0;
+                if (Math.abs(velX) < 0.008) velX = 0;
+            } else {
+                turn(velX, velY);
+                velX *= reduced ? 0 : 0.9;
+                velY *= reduced ? 0 : 0.9;
+                if (Math.abs(velX) < 0.012) velX = 0;
+                if (Math.abs(velY) < 0.012) velY = 0;
+            }
         }
         const eye = radius * eyeRatio;
         const pull = perspective - eye;
         world.style.transform = "translateZ(" + pull.toFixed(2) + "px) scale(" + sphereScale.toFixed(4) + ") " + cssRot(R);
         if (sphere._tile !== tilePx) {
             sphere._tile = tilePx;
-            sphere.style.setProperty("--cw", tilePx + "px");
+            sphere.style.setProperty("--cw", tileLayout() + "px");
         }
         const dt = sphereStamp ? Math.min(0.05, (now - sphereStamp) / 1000) : 0.016;
         sphereStamp = now;
@@ -1742,7 +1777,7 @@
             let spanX = 0;
             if (!opening && card._home) {
                 const home = new DOMMatrix(card._home);
-                const hw = tilePx * 0.5;
+                const hw = tileLayout() * 0.5;
                 const hh = hw * 816 / 1100;
                 const corners = [new DOMPoint(hw, hh, 0), new DOMPoint(-hw, hh, 0), new DOMPoint(hw, -hh, 0), new DOMPoint(-hw, -hh, 0)];
                 let minDist = Infinity;
@@ -1770,6 +1805,7 @@
                     spanX = maxX - minX;
                     spanY = maxY - minY;
                 }
+                card._spanX = spanX;
                 behind = centerDist < near || minDist < 36 || pts.length < 4 || spanX > stage.clientWidth * 1.05 || spanY > stage.clientHeight * 1.15;
             }
             if (card._cover && held >= 0 && i !== held) fade = 0;
@@ -1799,16 +1835,16 @@
                 card.style.visibility = behind ? "hidden" : "visible";
                 card.style.transform = behind ? "scale(0)" : (card._home || "");
             }
-            const sharp = opening && pickT > 0.35;
-            if (!sphereReturning && card._sharp !== sharp) {
-                card._sharp = sharp;
-                const src = sharp ? units[i].work.src : (units[i].work.card || units[i].work.src);
-                card.querySelectorAll("img").forEach(function (img) {
-                    if (img.getAttribute("src") !== src) img.src = src;
-                });
-            }
             const seen = card.style.getPropertyValue("--seen") === "1";
             const nextFade = (seen ? fade : 0);
+            const wantFull = !behind && nextFade > 0.08;
+            if (!sphereReturning && card._wantFull !== wantFull) {
+                card._wantFull = wantFull;
+                const src = wantFull ? units[i].work.src : (units[i].work.card || units[i].work.src);
+                card.querySelectorAll("img").forEach(function (img) {
+                    swapWhenReady(img, src);
+                });
+            }
             if (card._fade !== nextFade) {
                 card._fade = nextFade;
                 card.style.setProperty("--fade", nextFade.toFixed(3));
@@ -2281,6 +2317,9 @@
 
     sphereStage.addEventListener("pointerdown", function (event) {
         if (introOn || event.button !== 0 || stage.classList.contains("is-grid") || sphereReturning) return;
+        if (held >= 0 && event.target.closest && event.target.closest(".sphere-card.is-facing")) {
+            autoSpin = false;
+        }
         event.stopPropagation();
         ptr = {
             id: event.pointerId,
@@ -2309,7 +2348,11 @@
         ptr.lastX = event.clientX;
         ptr.lastY = event.clientY;
         const sens = 180 / (Math.PI * Math.max(80, radius));
-        if (held < 0) turn(stepX * sens, -stepY * sens);
+        if (held >= 0) {
+            turn(stepX * sens * 0.38, 0);
+        } else {
+            turn(stepX * sens, -stepY * sens);
+        }
     });
 
     function endSpherePointer(event) {
@@ -2319,8 +2362,13 @@
         const under = document.elementFromPoint(event.clientX, event.clientY);
         const card = (under && under.closest(".sphere-card")) || cardUnderPoint(event.clientX, event.clientY);
         const sens = 180 / (Math.PI * Math.max(80, radius));
-        velX = reduced ? 0 : ptr.vx * sens;
-        velY = reduced ? 0 : -ptr.vy * sens;
+        if (held >= 0) {
+            velX = reduced ? 0 : ptr.vx * sens * 0.38;
+            velY = 0;
+        } else {
+            velX = reduced ? 0 : ptr.vx * sens;
+            velY = reduced ? 0 : -ptr.vy * sens;
+        }
         dragging = false;
         stage.classList.remove("is-drag");
         ptr = null;
