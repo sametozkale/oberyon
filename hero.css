@@ -2124,16 +2124,15 @@ body.is-in .hero-cta {
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.1);
     overflow: hidden;
+    clip-path: inset(0 round 999px);
 }
 
 .plans-slide-fill {
     display: block;
-    width: 100%;
+    width: calc(var(--spend-fill) * 100%);
     height: 100%;
     border-radius: inherit;
     background: #c8e86a;
-    transform: scaleX(var(--spend-fill));
-    transform-origin: 0 50%;
 }
 
 .plans-slide input {
@@ -2146,8 +2145,12 @@ body.is-in .hero-cta {
     width: 100%;
     height: 40px;
     margin: 0;
+    padding: 0;
+    border: 0;
     background: transparent;
+    opacity: 0;
     cursor: inherit;
+    touch-action: none;
 }
 
 .plans-slide input::-webkit-slider-runnable-track {
@@ -2441,6 +2444,21 @@ body.is-in .hero-cta {
         grid-row: 2;
         min-width: 0;
         font-size: 20px;
+    }
+
+    .plans-meter-head {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+
+    .plans-meter-head .plans-kicker {
+        flex: 1 0 auto;
+        white-space: nowrap;
+    }
+
+    .plans-coeff {
+        flex: 0 0 auto;
+        margin-left: auto;
     }
 
 }
